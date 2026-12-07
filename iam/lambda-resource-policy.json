@@ -1,0 +1,23 @@
+{
+  "Version": "2012-10-17",
+  "Id": "default",
+  "Statement": [
+    {
+      "Sid": "AllowCloudWatchAlarmInvoke",
+      "Effect": "Allow",
+      "Principal": {
+        "Service": "lambda.alarms.cloudwatch.amazonaws.com"
+      },
+      "Action": "lambda:InvokeFunction",
+      "Resource": "arn:aws:lambda:ap-south-1:123456789012:function:KillHighCPUProcess",
+      "Condition": {
+        "StringEquals": {
+          "AWS:SourceAccount": "123456789012"
+        },
+        "ArnLike": {
+          "AWS:SourceArn": "arn:aws:cloudwatch:ap-south-1:123456789012:alarm:High-CPU-Utilization-85Percent-EC2"
+        }
+      }
+    }
+  ]
+}
